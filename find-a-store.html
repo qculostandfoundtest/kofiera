@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Find Kofièra — QCU Main Campus, 673 Quirino Highway, San Bartolome, Novaliches, Quezon City.">
+        <meta name="theme-color" content="#2b1810">
+        <link rel="icon" type="image/svg+xml" href="favicon.svg">
+        <title>Kofièra — Find a Store</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="site.css">
+        <style>
+            .bg {
+                position: absolute;
+                inset: 0;
+                z-index: -2;
+                background: linear-gradient(135deg, #3a2216, #1d0f09)
+            }
+
+            .bg video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover
+            }
+
+            .tint {
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                pointer-events: none;
+                background: rgba(43, 24, 16, .6)
+            }
+
+            /* Hero (short) */
+            .hero {
+                min-height: 62vh;
+                display: grid;
+                place-items: center;
+                text-align: center;
+                padding: 120px 24px 80px;
+                position: relative
+            }
+
+            .eyebrow {
+                font-size: .85rem;
+                letter-spacing: .35em;
+                text-transform: uppercase;
+                color: var(--caramel);
+                font-weight: 700
+            }
+
+            h1 {
+                font-family: var(--serif);
+                font-size: clamp(2.6rem, 7vw, 5.2rem);
+                line-height: 1.04;
+                margin: 18px 0 22px;
+                font-weight: 700
+            }
+
+            h1 em {
+                color: var(--caramel);
+                font-style: italic;
+                font-weight: 500
+            }
+
+            .hero p {
+                max-width: 560px;
+                margin: 0 auto;
+                font-size: 1.15rem;
+                opacity: .9
+            }
+
+            .btn {
+                display: inline-block;
+                background: var(--caramel);
+                color: var(--espresso);
+                padding: 14px 30px;
+                border-radius: 999px;
+                font-weight: 700;
+                letter-spacing: .04em;
+                transition: .25s
+            }
+
+            .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
+                background: #d89c69
+            }
+
+            .btn.dark {
+                background: var(--roast);
+                color: var(--cream)
+            }
+
+            .btn.dark:hover {
+                background: var(--mocha)
+            }
+
+            .btn.ghost {
+                background: transparent;
+                border: 2px solid currentColor;
+                color: inherit;
+                margin-left: 10px;
+                padding: 12px 28px
+            }
+
+            /* Sections */
+            section.block {
+                padding: clamp(60px, 9vw, 110px) clamp(20px, 6vw, 80px)
+            }
+
+            .wrap {
+                max-width: 1120px;
+                margin: 0 auto
+            }
+
+            .t-cream {
+                background: var(--cream);
+                color: var(--espresso)
+            }
+
+            .t-latte {
+                background: var(--latte);
+                color: var(--espresso)
+            }
+
+            .t-espresso {
+                background: var(--espresso)
+            }
+
+            h2 {
+                font-family: var(--serif);
+                font-size: clamp(2rem, 5vw, 3.4rem);
+                line-height: 1.1;
+                margin-bottom: 18px
+            }
+
+            h2 em {
+                font-style: italic;
+                font-weight: 500
+            }
+
+            .tag {
+                font-size: .8rem;
+                letter-spacing: .3em;
+                text-transform: uppercase;
+                font-weight: 700;
+                margin-bottom: 14px;
+                display: block;
+                color: #a8683a
+            }
+
+            .center {
+                text-align: center
+            }
+
+            /* Store finder */
+            .finder {
+                max-width: 760px;
+                margin: 30px auto 0;
+                position: relative
+            }
+
+            .finder svg {
+                position: absolute;
+                left: 22px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 22px;
+                height: 22px;
+                color: #a8683a;
+                pointer-events: none
+            }
+
+            .finder input {
+                width: 100%;
+                font: 500 1.05rem var(--sans);
+                color: var(--espresso);
+                background: #fff;
+                border: 0;
+                border-radius: 999px;
+                padding: 18px 26px 18px 58px;
+                box-shadow: 0 8px 30px rgba(74, 44, 29, .16);
+                transition: .25s
+            }
+
+            .finder input::placeholder {
+                color: #b9a58f
+            }
+
+            .finder input:focus {
+                outline: none;
+                box-shadow: 0 8px 30px rgba(74, 44, 29, .16), 0 0 0 3px var(--caramel)
+            }
+
+            .msg {
+                text-align: center;
+                margin-top: 16px;
+                min-height: 1.6em;
+                font-size: .98rem;
+                color: #a8683a;
+                font-weight: 500
+            }
+
+            /* Illustrated map with 1 pin */
+            .mapbox {
+                position: relative;
+                max-width: 760px;
+                height: 340px;
+                margin: 20px auto 0
+            }
+
+            .zone {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                width: 360px;
+                max-width: 80%;
+                transform: translate(-50%, -50%);
+                cursor: pointer
+            }
+
+            .zone svg.blob {
+                width: 100%;
+                height: auto;
+                display: block;
+                overflow: visible
+            }
+
+            .zone path {
+                fill: #e7d5bd;
+                stroke: #d6bf9f;
+                stroke-width: 2;
+                transition: fill .35s, transform .35s;
+                transform-origin: center
+            }
+
+            .zone:hover path,
+            .zone.on path {
+                fill: var(--espresso);
+                transform: scale(1.04)
+            }
+
+            .chip {
+                position: absolute;
+                left: 50%;
+                top: 6%;
+                transform: translateX(-50%);
+                background: #d9c3a5;
+                color: #fff;
+                font: 700 .78rem var(--sans);
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                padding: 6px 18px;
+                border-radius: 999px;
+                white-space: nowrap;
+                transition: .35s
+            }
+
+            .zone:hover .chip,
+            .zone.on .chip {
+                background: var(--espresso);
+                color: var(--cream)
+            }
+
+            .pin {
+                position: absolute;
+                left: 50%;
+                top: 44%;
+                transform: translateX(-50%);
+                width: 34px;
+                color: var(--caramel);
+                filter: drop-shadow(0 6px 4px rgba(43, 24, 16, .35));
+                animation: bob 2.2s ease-in-out infinite
+            }
+
+            .zone:hover .pin,
+            .zone.on .pin {
+                color: var(--cream)
+            }
+
+            .pin::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -8px;
+                width: 26px;
+                height: 8px;
+                margin-left: -13px;
+                border-radius: 50%;
+                background: rgba(43, 24, 16, .25);
+                filter: blur(2px)
+            }
+
+            @keyframes bob {
+                50% {
+                    transform: translate(-50%, -8px)
+                }
+            }
+
+            .pulse {
+                position: absolute;
+                left: 50%;
+                top: 62%;
+                width: 14px;
+                height: 14px;
+                margin: -7px 0 0 -7px;
+                border-radius: 50%;
+                background: rgba(198, 139, 89, .5);
+                animation: pulse 2s infinite
+            }
+
+            @keyframes pulse {
+                to {
+                    transform: scale(5);
+                    opacity: 0
+                }
+            }
+
+            .hint {
+                text-align: center;
+                font-size: .85rem;
+                opacity: .65;
+                margin-top: 4px
+            }
+
+            /* Store card + map */
+            .store-grid {
+                display: grid;
+                grid-template-columns: 1fr 1.25fr;
+                gap: clamp(24px, 4vw, 48px);
+                margin-top: 44px;
+                align-items: stretch
+            }
+
+            .store {
+                background: #fff8ee;
+                color: var(--espresso);
+                border-radius: 24px;
+                padding: 36px;
+                box-shadow: 0 14px 36px rgba(74, 44, 29, .15);
+                transition: .35s;
+                border: 3px solid transparent
+            }
+
+            .store.hit {
+                border-color: var(--caramel);
+                transform: translateY(-4px)
+            }
+
+            .pill {
+                display: inline-block;
+                font: 700 .7rem var(--sans);
+                letter-spacing: .15em;
+                text-transform: uppercase;
+                background: var(--roast);
+                color: var(--cream);
+                padding: 4px 12px;
+                border-radius: 99px;
+                margin-bottom: 14px
+            }
+
+            .store h3 {
+                font-family: var(--serif);
+                font-size: 1.8rem;
+                line-height: 1.2;
+                margin-bottom: 4px
+            }
+
+            .store dl {
+                margin: 18px 0 26px
+            }
+
+            .store dt {
+                font: 700 .75rem var(--sans);
+                letter-spacing: .18em;
+                text-transform: uppercase;
+                color: #a8683a;
+                margin-top: 14px
+            }
+
+            .store dd {
+                font-size: 1.02rem
+            }
+
+            .gmap {
+                border-radius: 24px;
+                overflow: hidden;
+                min-height: 380px;
+                box-shadow: 0 14px 36px rgba(74, 44, 29, .15);
+                background: #e7d5bd
+            }
+
+            .gmap iframe {
+                width: 100%;
+                height: 100%;
+                min-height: 380px;
+                border: 0;
+                display: block
+            }
+
+            .cta {
+                text-align: center
+            }
+
+            .lead {
+                font-size: 1.1rem;
+                max-width: 560px;
+                margin: 0 auto 28px;
+                opacity: .9
+            }
+
+            @media (max-width:860px) {
+                .store-grid {
+                    grid-template-columns: 1fr
+                }
+
+                .mapbox {
+                    height: 300px
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <nav id="nav">
+            <a href="index.html" class="logo" aria-label="Kofièra home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" />
+                    <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" />
+                    <path d="M8 3v3M12 3v3" />
+                </svg>
+                KOFIÈRA
+            </a>
+            <div class="menu" id="menu">
+                <ul class="links left">
+                    <li><a href="our-story.html">Our Story</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                </ul>
+                <div class="right-wrap">
+                    <ul class="links right">
+                        <li><a href="find-a-store.html" class="active" aria-current="page">Find a Store</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                    <form class="search" action="menu.html" method="get" role="search" autocomplete="off">
+                        <div class="sbox">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="M21 21l-4.3-4.3" />
+                            </svg>
+                            <input type="search" name="q" id="q" placeholder="Search..." aria-label="Search menu and pages" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" enterkeyhint="search">
+                        </div>
+                        <div class="sug" id="sug" role="listbox" aria-label="Search suggestions"></div>
+                    </form>
+                </div>
+            </div>
+            <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+        </nav>
+
+        <header class="hero">
+            <div class="bg">
+                <video id="bgvid" autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+                    <source src="kape.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="tint"></div>
+            <div>
+                <span class="eyebrow">Halika na</span>
+                <h1>Find a <em>Store</em></h1>
+                <p>Isa pa lang ang Kofièra — pero nandito kami sa loob ng QCU Main Campus. Dumaan ka na!</p>
+            </div>
+        </header>
+
+        <!-- FINDER -->
+        <section class="block t-cream">
+            <div class="wrap">
+                <div class="center">
+                    <span class="tag reveal">Our Location</span>
+                    <h2 class="reveal">Find the <em>nearest</em> store.</h2>
+                </div>
+
+                <div class="finder reveal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M21 21l-4.3-4.3" />
+                    </svg>
+                    <input id="finder" type="text" placeholder="Find the Nearest Store" autocomplete="off" aria-label="Find the nearest store">
+                </div>
+                <p class="msg" id="msg"></p>
+
+                <!-- Illustrated map: 1 pin lang -->
+                <div class="mapbox reveal" aria-label="Map of Kofièra locations">
+                    <a class="zone" id="zone" href="#store" aria-label="QCU Main Campus">
+                        <svg class="blob" viewBox="0 0 300 220">
+                            <path d="M40 70 L110 22 L190 36 L262 78 L252 150 L190 198 L96 190 L34 140 Z" />
+                        </svg>
+                        <span class="chip">QCU Main Campus</span>
+                        <svg class="pin" viewBox="0 0 24 32" fill="currentColor">
+                            <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+                        </svg>
+                        <span class="pulse"></span>
+                    </a>
+                </div>
+                <p class="hint">Pindutin ang pin para makita ang details ↓</p>
+
+                <!-- STORE CARD + REAL MAP -->
+                <div class="store-grid" id="store">
+                    <article class="store reveal" id="card">
+                        <span class="pill">Flagship · Only Store</span>
+                        <h3>Kofièra — QCU Main Campus</h3>
+                        <dl>
+                            <dt>Address</dt>
+                            <dd>673 Quirino Highway, San Bartolome, Novaliches, Quezon City, Metro Manila</dd>
+                            <dt>Hours</dt>
+                            <dd>Mon – Sat · 7:00 AM – 7:00 PM</dd>
+                            <dt>Phone</dt>
+                            <dd>+63 900 000 0000</dd>
+                        </dl>
+                        <a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Quezon+City+University+673+Quirino+Highway+San+Bartolome+Novaliches+Quezon+City">Get Directions</a>
+                    </article>
+                    <div class="gmap reveal d1">
+                        <iframe title="Kofièra at QCU Main Campus" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Quezon+City+University+673+Quirino+Highway+San+Bartolome+Novaliches+Quezon+City&output=embed"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block t-espresso cta">
+            <div class="wrap">
+                <span class="tag reveal" style="color:var(--caramel)">Malapit na sa'yo</span>
+                <h2 class="reveal">More Kofièra shops <em style="color:var(--caramel)">coming soon.</em></h2>
+                <p class="lead reveal">Gusto mo bang magkaroon ng Kofièra sa lugar niyo? Sabihin mo lang.</p>
+                <div class="reveal"><a href="contact.html" class="btn">Tell Us Where</a></div>
+            </div>
+        </section>
+
+        <footer>
+            <h4>Follow us on</h4>
+            <div class="follow">
+                <a href="https://www.instagram.com/official.kofiera?srtk=cDVoZmh5ZDNybWZ3" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.3" cy="6.7" r=".6" fill="currentColor" />
+                    </svg></a>
+                <a href="https://www.facebook.com/share/19zrnCq5s9/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" />
+                    </svg></a>
+            </div>
+            <ul class="flinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="our-story.html">Our Story</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="careers.html">Careers</a></li>
+                <li><a href="find-a-store.html">Find a Store</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <p class="copy">© 2026 Kofièra. All rights reserved.</p>
+        </footer>
+
+        <a href="#top" class="fab" id="fab" aria-label="Back to top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" />
+                <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" />
+                <path d="M8 3v3M12 3v3" />
+            </svg>
+        </a>
+
+        <script src="menu-data.js"></script>
+        <script>
+            // Store finder: iisa lang ang store, kaya hinahanap lang kung tugma
+            const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+            const KEYS = ['qcu', 'quezon city university', 'quezon', 'novaliches', 'bartolome', 'quirino', 'highway', 'main', 'campus', 'kofi', 'cafe', 'kape', 'coffee', 'qc'];
+            const input = document.getElementById('finder'), msg = document.getElementById('msg'), zone = document.getElementById('zone'), card = document.getElementById('card');
+            input.addEventListener('input', () => {
+                const q = norm(input.value);
+                zone.classList.remove('on');
+                card.classList.remove('hit');
+                if (!q) {
+                    msg.textContent = '';
+                    return;
+                }
+                const ok = KEYS.some(k => q.includes(k) || (q.length >= 2 && k.startsWith(q)) || (q.length >= 3 && k.includes(q)));
+                if (ok) {
+                    zone.classList.add('on');
+                    card.classList.add('hit');
+                    msg.textContent = 'Nahanap! Kofièra — QCU Main Campus ☕';
+                }
+                else {
+                    msg.textContent = 'Wala pang Kofièra diyan. Isa pa lang ang shop namin: QCU Main Campus.';
+                }
+            });
+        </script>
+        <script src="site.js"></script>
+    </body>
+
+</html>
